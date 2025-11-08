@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <!DOCTYPE html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Registered Students</title>
+      <%-include('cdn.ejs')%>
+
+      <style>
+        body {
+          background-color: #f8f8f8;
+          font-family: "Inter", sans-serif;
+        }
+
+        .table-container {
+          max-width: 900px;
+          margin: 60px auto;
+          background: #fff;
+          padding: 30px;
+          border-radius: 8px;
+          box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .table-title {
+          text-align: center;
+          font-size: 1.5rem;
+          font-weight: 600;
+          margin-bottom: 25px;
+        }
+
+        table {
+          border-collapse: separate;
+          border-spacing: 0 8px;
+        }
+
+        thead th {
+          background-color: #ffffff;
+          color: white;
+          border: none;
+        }
+
+        tbody tr {
+          background-color: #f9fafb;
+          border-radius: 6px;
+        }
+
+        tbody tr:hover {
+          background-color: #eef3ff;
+        }
+
+        td,
+        th {
+          vertical-align: middle;
+        }
+      </style>
+    </head>
+
+    <body>
+      <div class="table-container">
+        <button class="btn btn-sm btn-danger rounded-pill p-2">
+          <a href="/" class="nav-link">Add Students</a>
+        </button>
+
+        <h2 class="table-title text-primary">Students Data</h2>
+
+        <div class="table-responsive text-center">
+          <table class="table align-middle shadow-lg">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Full Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Mobile</th>
+                <th scope="col">Collage</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentTableBody">
+              <%data.map((val,index)=>{ %>
+
+              <tr>
+                <td><%-index+1%></td>
+                <!-- <td><%-val.studentID %></td> -->
+                <td><%-val.fullName %></td>
+                <td><%-val.email %></td>
+                <td><%-val.mobile %></td>
+                <td><%-val.college %></td>
+                <td>
+                  <a
+                    href="/delete/<%-val._id%>"
+                    onclick="return confirm('Are Your Sure ?')"
+                    ><i class="fa fa-trash text-danger fw-bold"></i
+                  ></a>
+                </td>
+                <td>
+                  <a href="/edit/<%-val._id%>"
+                    ><i class="fa fa-edit text-success fw-bold"></i
+                  ></a>
+                </td>
+              </tr>
+
+              <% })%> <%if(data.length==0) { %>
+              <tr>
+                <td class="text-center p-2" colspan="6">No Record Found</td>
+              </tr>
+
+              <%}%>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </body>
+  </html>
+
+  <body></body>
+</html>
